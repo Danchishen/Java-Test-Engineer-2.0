@@ -52,9 +52,8 @@ public class MtsTest {
         mtsPage.clickMoreInfoLink();
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        wait.until(ExpectedConditions.urlContains("help/poryadok-oplaty-i-bezopasnost"));
+        assertTrue(wait.until(ExpectedConditions.urlContains("help/poryadok-oplaty-i-bezopasnost")));
 
-        assertTrue(driver.getCurrentUrl().contains("help/poryadok-oplaty-i-bezopasnost"));
     }
 
     @Test
