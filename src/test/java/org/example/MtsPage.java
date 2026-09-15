@@ -1,5 +1,6 @@
 package org.example;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -40,6 +41,7 @@ public class MtsPage {
         this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    @Step("Закрыть плашку Cookie при её наличии")
     public void closeCookieIfExists() {
         try {
             WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
@@ -51,28 +53,33 @@ public class MtsPage {
         }
     }
 
+    @Step("Получить текст названия блока оплаты")
     public String getBlockTitleText() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(blockTitle)).getText();
     }
 
-
+    @Step("Получить список логотипов платежных систем")
     public List<WebElement> getPaymentLogos() {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(paymentLogos));
     }
 
+    @Step("Нажать на ссылку 'Подробнее о сервисе'")
     public void clickMoreInfoLink() {
         wait.until(ExpectedConditions.elementToBeClickable(moreInfoLink)).click();
     }
 
+    @Step("Заполнить форму тестовыми данными: телефон/номер счёта = {phone}, сумма = {sum}")
     public void fillForm(String phone, String sum) {
         wait.until(ExpectedConditions.elementToBeClickable(phoneField)).sendKeys(phone);
         wait.until(ExpectedConditions.elementToBeClickable(sumField)).sendKeys(sum);
     }
 
+    @Step("Нажать кнопку 'Продолжить'")
     public void clickSubmit() {
         wait.until(ExpectedConditions.elementToBeClickable(submitButton)).click();
     }
 
+    @Step("Выбрать тип оплачиваемой услуги: {serviceName}")
     public void selectService(String serviceName) {
         wait.until(ExpectedConditions.elementToBeClickable(selectMenuHeader)).click();
 
@@ -94,54 +101,65 @@ public class MtsPage {
         wait.until(ExpectedConditions.elementToBeClickable(targetOption)).click();
     }
 
+    @Step("Получить плейсхолдер первого активного поля")
     public String getFirstFieldPlaceholder() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(activeFirstField)).getAttribute("placeholder");
     }
 
+    @Step("Получить плейсхолдер поля суммы")
     public String getSumFieldPlaceholder() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(activeSumField)).getAttribute("placeholder");
     }
 
+    @Step("Получить плейсхолдер поля E-mail")
     public String getEmailFieldPlaceholder() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(activeEmailField)).getAttribute("placeholder");
     }
 
+    @Step("Получить итоговую сумму со страницы подтверждения оплаты")
     public String getPaymentSumText() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(paymentSumTitle)).getText();
     }
 
+    @Step("Получить номер телефона со страницы подтверждения оплаты")
     public String getPaymentPhoneText() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(paymentPhoneTitle)).getText();
     }
 
+    @Step("Получить текст с кнопки подтверждения оплаты")
     public String getPaymentButtonText() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(paymentButtonText)).getText();
     }
 
+    @Step("Переключиться во фрейм платежного виджета bePaid")
     public void switchToPaymentFrame() {
         WebElement frame = wait.until(ExpectedConditions.presenceOfElementLocated(paymentIframe));
         driver.switchTo().frame(frame);
         System.out.println("Успешно переключились внутрь фрейма оплаты bePaid.");
     }
 
+    @Step("Получить лейбл поля 'Номер карты'")
     public String getCardNumberLabelText() {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(allFormLabels)).get(0).getText();
     }
 
+    @Step("Получить лейбл поля 'Срок действия'")
     public String getCardExpDateLabelText() {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(allFormLabels)).get(1).getText();
     }
 
+    @Step("Получить лейбл поля 'CVC'")
     public String getCardCvcLabelText() {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(allFormLabels)).get(2).getText();
     }
 
+    @Step("Получить лейбл поля 'Имя держателя карты'")
     public String getCardHolderLabelText() {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(allFormLabels)).get(3).getText();
     }
 
+    @Step("Получить логотипы платежных систем внутри платежного фрейма")
     public List<WebElement> getFramePaymentLogos() {
         return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(framePaymentLogos));
     }
-
 }
